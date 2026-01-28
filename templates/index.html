@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NBA Scores</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #121212;
+            color: #e0e0e0;
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+        .scoreboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+        .game {
+            background-color: #1e1e1e;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .game:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+        .game-header {
+            padding: 0.75rem 1rem;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #aaa;
+        }
+        .teams {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 1.5rem 1rem;
+            flex-grow: 1;
+        }
+        .team {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 45%;
+        }
+        .team-logo {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 1rem;
+        }
+        .team-name {
+            font-size: 1.15rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+        .team-score {
+            font-size: 2.25rem;
+            font-weight: bold;
+        }
+        .winning .team-score {
+            color: #4CAF50; /* Green */
+            text-shadow: 0 0 15px #4CAF50;
+        }
+        .losing .team-score {
+            color: #F44336; /* Red */
+            opacity: 0.7;
+        }
+        .tie .team-score {
+            color: #FFC107; /* Amber */
+        }
+        .vs {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #666;
+        }
+        .error-message {
+            background-color: #F44336;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.2rem;
+            width: 100%;
+            max-width: 800px;
+        }
+        .no-scores {
+             text-align: center;
+             font-size: 1.2rem;
+             width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <h1>NBA Scores - Last 24 Hours</h1>
+
+    {% if error %}
+        <div class="error-message">{{ error }}</div>
+    {% elif scores %}
+        <div class="scoreboard">
+            {% for score in scores %}
+            <div class="game">
+                <div class="game-header">{{ score.date }}</div>
+                <div class="teams">
+                                    <div class="team {{ score.team1_status }}">
+                                        {% if score.team1_logo %}
+                                        <img src="{{ score.team1_logo }}" alt="{{ score.team1_name }} Logo" class="team-logo">
+                                        {% endif %}
+                                        <div class="team-name">{{ score.team1_name }}</div>
+                                        <div class="team-score">{{ score.team1_score }}</div>
+                                    </div>                    <div class="vs">VS</div>
+                                    <div class="team {{ score.team2_status }}">
+                                        {% if score.team2_logo %}
+                                        <img src="{{ score.team2_logo }}" alt="{{ score.team2_name }} Logo" class="team-logo">
+                                        {% endif %}
+                                        <div class="team-name">{{ score.team2_name }}</div>
+                                        <div class="team-score">{{ score.team2_score }}</div>
+                                    </div>                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="no-scores">No final scores available in the last 24 hours. Please check back later.</p>
+    {% endif %}
+
+</body>
+</html>
